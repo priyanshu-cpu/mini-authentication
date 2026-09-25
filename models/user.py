@@ -1,5 +1,6 @@
 from sqlalchemy import Column, Integer, String, Boolean, DateTime
 from database import Base
+from datetime import datetime, timezone
 
 
 class User(Base):
@@ -9,4 +10,4 @@ class User(Base):
     username = Column(String, index=True, unique=True)
     email = Column(String, index=True, unique=True)
     password_hash = Column(String)
-    created_at  = Column(DateTime)
+    created_at  = Column(DateTime, default=datetime.now(timezone.utc))
