@@ -35,11 +35,9 @@ def register_user(body: UserBase, db: Session = Depends(get_db)):
 @router.post("/login")
 def login_user(body: UserLogin, db: Session = Depends(get_db)):
     user = db.query(User).filter(User.username == body.username).first()
-    if user is None:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid username!")
-    if not verify_password(body.password, user.password_hash):
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid password!")
-
+    if not user or not verify_password(body.password, user.password_hash):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials!")
+    
     token = create_token({
         "sub" : str(user.id)
     })
