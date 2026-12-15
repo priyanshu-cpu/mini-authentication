@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from utils.security import create_token, verify_password, get_password_hash
-from schemas.user import UserBase, UserLogin, UserCreateResponse
+from schemas.user import UserBase, UserLogin, UserCreateResponse, Token
 from database import get_db
 from models.user import User
 
@@ -43,7 +43,8 @@ def login_user(body: UserLogin, db: Session = Depends(get_db)):
     token = create_token({
         "sub" : str(user.id)
     })
-    return {
-        "access_token" : token,
-        "token_type" : "bearer"
-    }
+
+    return Token(
+        access_token=token,
+        token_type="bearer"
+    )
